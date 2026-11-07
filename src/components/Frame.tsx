@@ -50,7 +50,7 @@ export default function Frame({ mode, onModeChange, onNavigate, children }: Fram
 
             <button
               type="button"
-              className="rail-cell rail-btn"
+              className="rail-cell rail-btn rail-menu--compact"
               onClick={() => setDrawerOpen(true)}
               aria-label="Menu"
               aria-expanded={drawerOpen}
@@ -86,8 +86,22 @@ export default function Frame({ mode, onModeChange, onNavigate, children }: Fram
           {children}
         </main>
 
-        <aside className="rail rail--right" aria-label="Contact and view">
+        <aside className="rail rail--right" aria-label="Menu and contact">
           <div className="rail-inner">
+            <button
+              type="button"
+              className="rail-cell rail-btn rail-menu"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Menu"
+              aria-expanded={drawerOpen}
+              aria-controls="site-menu"
+            >
+              <MenuIcon />
+              <span className="rail-label">menu</span>
+            </button>
+
+            <div className="rail-cell rail-cell--grow" aria-hidden="true" />
+
             <a href={EMAIL} className="rail-cell rail-btn">
               <MailIcon />
               <span className="rail-label">contact</span>
@@ -96,11 +110,10 @@ export default function Frame({ mode, onModeChange, onNavigate, children }: Fram
               <LinkedInIcon />
               <span className="rail-label">linkedin</span>
             </a>
-            <a href="/resume" className="rail-cell rail-btn" onClick={goTo('/resume')}>
+            <a href="/resume" className="rail-cell rail-btn rail-cell--end" onClick={goTo('/resume')}>
               <DocIcon />
               <span className="rail-label">résumé</span>
             </a>
-            <div className="rail-cell rail-cell--grow rail-cell--end" aria-hidden="true" />
           </div>
         </aside>
       </div>

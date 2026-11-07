@@ -1,20 +1,13 @@
 import './Hero.css'
 import type { Mode } from '../mode'
-import featureDesign from '../assets/work/ia-jupiter.webp'
-import sideDesign from '../assets/work/helm-direction.webp'
-import featureEngineering from '../assets/uds/storybook-packages.png'
-import sideEngineering from '../assets/uds/tokens-palette.png'
 
 interface Item { title: string; text: string; link?: { label: string; path: string } }
-interface Shot { src: string; alt: string; caption: string; link: { label: string; path: string } }
 
 interface HomeContent {
   side: string
   ticker: string[]
   count: string
   intro: { title: string; role: string; body: string[] }
-  feature: Shot
-  aside: Shot
   listTitle: string
   list: Item[]
 }
@@ -39,18 +32,6 @@ const CONTENT: Record<Mode, HomeContent> = {
         'And I stick around after launch. A system only stays consistent if someone looks after it, so ' +
           'I set up the documentation and governance that keep it healthy as the product grows.',
       ],
-    },
-    feature: {
-      src: featureDesign,
-      alt: 'AI assistant chat returning a table of potential acquisitions',
-      caption: 'Intapp: an AI assistant returning structured results in a system table.',
-      link: { label: 'Read the Intapp case study', path: '/case-study/intapp' },
-    },
-    aside: {
-      src: sideDesign,
-      alt: 'Helm style tile with typography, color scales and components',
-      caption: 'Helm CFO style tile: type, color scales, and core components.',
-      link: { label: 'Read', path: '/case-study/helm' },
     },
     listTitle: 'What I do',
     list: [
@@ -93,18 +74,6 @@ const CONTENT: Record<Mode, HomeContent> = {
           'tools that take the busywork out of using a system.',
       ],
     },
-    feature: {
-      src: featureEngineering,
-      alt: 'Uniform Storybook showing how to use the web components in Angular',
-      caption: 'Uniform Storybook: one Stencil codebase published for Web Components, React, and React-Next.',
-      link: { label: 'Read the Uniform case study', path: '/case-study/intapp' },
-    },
-    aside: {
-      src: sideEngineering,
-      alt: 'Uniform token palette in Storybook',
-      caption: 'Token layers in Storybook: global, semantic, and component.',
-      link: { label: 'Read', path: '/case-study/intapp/deep-dive' },
-    },
     listTitle: 'What I build',
     list: [
       {
@@ -146,18 +115,30 @@ export default function Hero({ mode, onModeChange, onNavigate }: HeroProps) {
 
   return (
     <section className="home" id="about">
+      <ul className="home-skills" key={`skills-${mode}`} aria-label="Skills">
+        {c.ticker.map(word => <li key={word}>{word}</li>)}
+      </ul>
+
       <div className="home-side">
 
         <div className="home-cell home-mark">
           <AimLogo className="hero-logo" />
         </div>
 
-        <figure className="home-cell home-aside" key={`aside-${mode}`}>
-          <a href={c.aside.link.path} onClick={go(c.aside.link.path)} className="home-aside-img">
-            <img src={c.aside.src} alt={c.aside.alt} loading="lazy" decoding="async" />
-          </a>
-          <figcaption>{c.aside.caption}</figcaption>
-        </figure>
+        <div className="home-cell home-list" key={`list-${mode}`}>
+          <h3>{c.listTitle}</h3>
+          <ul>
+            {c.list.map(item => (
+              <li key={item.title}>
+                <strong>{item.title}</strong>
+                <span>{item.text}</span>
+                {item.link && (
+                  <a href={item.link.path} onClick={go(item.link.path)}>See {item.link.label}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <a href="mailto:aimee.maroney@gmail.com" className="home-cell home-mail">
           <span>aimee.maroney@gmail.com</span>
@@ -168,7 +149,6 @@ export default function Hero({ mode, onModeChange, onNavigate }: HeroProps) {
       <div className="home-center">
         <header className="home-mast">
           <h1 className="home-name">Aimee Maroney</h1>
-          <p className="home-ticker">{c.ticker.join('  ·  ')}</p>
           <div className="home-status">
             <p>
               You’re on the <strong>{c.side.toLowerCase()}</strong> side.{' '}
@@ -192,30 +172,6 @@ export default function Hero({ mode, onModeChange, onNavigate }: HeroProps) {
             </div>
           </div>
 
-          <figure className="home-feature">
-            <a href={c.feature.link.path} onClick={go(c.feature.link.path)} className="home-feature-img">
-              <img src={c.feature.src} alt={c.feature.alt} decoding="async" />
-            </a>
-            <figcaption>
-              {c.feature.caption}{' '}
-              <a href={c.feature.link.path} onClick={go(c.feature.link.path)}>{c.feature.link.label}</a>
-            </figcaption>
-          </figure>
-
-          <div className="home-list">
-            <h3>{c.listTitle}</h3>
-            <ul>
-              {c.list.map(item => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <span>{item.text}</span>
-                  {item.link && (
-                    <a href={item.link.path} onClick={go(item.link.path)}>See {item.link.label}</a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>
