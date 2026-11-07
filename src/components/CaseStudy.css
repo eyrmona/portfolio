@@ -89,22 +89,6 @@
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.cs-header::before {
-  content: '';
-  position: absolute;
-  top: -6rem;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background-image: radial-gradient(circle, var(--color-text-muted) 1.5px, transparent 1.5px);
-  background-size: 26px 26px;
-  opacity: 0.35;
-  mask-image: linear-gradient(to bottom, black 0%, transparent 80%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 80%);
-  pointer-events: none;
-  z-index: -1;
-}
 
 .cs-eyebrow {
   font-size: 0.8125rem;
@@ -198,7 +182,7 @@
   color: var(--color-text-muted);
   padding-top: 0.35rem;
   position: sticky;
-  top: 88px;
+  top: calc(var(--frame-top) + 1.5rem);
   align-self: start;
 }
 
@@ -776,8 +760,8 @@
 /* ── Scroll to top ── */
 .cs-scroll-top {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
+  bottom: calc(var(--frame-bottom) + 1.5rem);
+  right: calc(var(--frame-right) + 1.5rem);
   z-index: 50;
   display: flex;
   flex-direction: column;

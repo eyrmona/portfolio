@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import './CaseStudy.css'
+import './DesignCaseStudy.css'
+import { SideSwitch } from './DesignCaseStudy'
+import type { Mode } from '../mode'
 import './CaseStudyIndex.css'
 
 const navSections = [
@@ -13,7 +16,7 @@ const navSections = [
   { id: 'su-next',          num: '08', name: 'Next Steps' },
 ]
 
-export default function SyracuseCaseStudy() {
+export default function SyracuseCaseStudy({ onModeChange }: { onModeChange: (mode: Mode) => void }) {
   const [activeSection, setActiveSection] = useState('su-problem')
   const [visitedSections, setVisitedSections] = useState<Set<string>>(new Set())
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -68,6 +71,8 @@ export default function SyracuseCaseStudy() {
           </svg>
           All Case Studies
         </a>
+
+        <SideSwitch current="engineering" onModeChange={onModeChange} />
 
         {/* Header */}
         <header className="cs-header">

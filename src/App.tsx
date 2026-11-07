@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Nav from './components/Nav'
+import Frame from './components/Frame'
 import Hero from './components/Hero'
 import CaseStudy from './components/CaseStudy'
 import Resume from './components/Resume'
@@ -9,11 +9,11 @@ import ArtifactCaseStudy from './components/ArtifactCaseStudy'
 import UDSDeepDive from './components/UDSDeepDive'
 import CLIDeepDive from './components/CLIDeepDive'
 import Footer from './components/Footer'
+import DesignCaseStudy from './components/DesignCaseStudy'
+import { designCaseStudyByPath } from './content/designCaseStudies'
 import { THEME_FOR_MODE, type Mode } from './mode'
 import './App.css'
 
-
-const CROWN_SCROLL_DISTANCE = 220
 
 export default function App() {
   const [mode, setMode] = useState<Mode>(() => {
@@ -24,7 +24,6 @@ export default function App() {
     return 'design'
   })
   const theme = THEME_FOR_MODE[mode]
-  const [crownProgress, setCrownProgress] = useState(0)
   const [path, setPath] = useState(window.location.pathname)
   const scrollPositions = useRef<Record<string, number>>({})
   const pendingHash = useRef<string | null>(null)
@@ -51,23 +50,13 @@ export default function App() {
     window.scrollTo(0, scrollPositions.current[path] ?? 0)
   }, [path])
 
-  useEffect(() => {
-    if (path !== '/') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    let ticking = false
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => {
-        setCrownProgress(Math.min(1, Math.max(0, window.scrollY / CROWN_SCROLL_DISTANCE)))
-        ticking = false
-      })
+  // Switching sides from the nav while on a case study starts the new side at the top
+  const changeMode = (next: Mode) => {
+    setMode(next)
+    if (window.location.pathname.startsWith('/case-study/') && designCaseStudyByPath[window.location.pathname]) {
+      window.scrollTo({ top: 0 })
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [path])
+  }
 
   const navigate = (to: string) => {
     const hashIndex = to.indexOf('#')
@@ -95,26 +84,30 @@ export default function App() {
   const isArtifact = path === '/case-study/artifact'
   const isDeepDive = path === '/case-study/intapp/deep-dive'
   const isCLI = path === '/case-study/intapp/cli'
-  const isHome = !isResume && !isIntapp && !isSyracuse && !isArtifact && !isDeepDive && !isCLI
+  const isHelm = path === '/case-study/helm'
+  const isHome = !isResume && !isIntapp && !isSyracuse && !isArtifact && !isDeepDive && !isCLI && !isHelm
+
+  // Case studies show their design or engineering side based on the current mode.
+  // Helm CFO is design-only, so it always shows its design side.
+  const design = designCaseStudyByPath[path]
+  const showDesign = design && (mode === 'design' || !design.hasEngineeringSide)
+  const designPage = showDesign && (
+    <DesignCaseStudy key={path} data={design} onNavigate={navigate} onModeChange={setMode} />
+  )
 
   return (
     <>
-      <Nav
-        mode={mode}
-        onModeChange={setMode}
-        crownProgress={isHome ? crownProgress : 1}
-        onNavigate={navigate}
-      />
-      <main>
+      <Frame mode={mode} onModeChange={changeMode} onNavigate={navigate}>
         {isResume   && <Resume />}
-        {isIntapp   && <CaseStudy onNavigate={navigate} />}
-        {isSyracuse && <SyracuseCaseStudy />}
-        {isArtifact && <ArtifactCaseStudy />}
+        {designPage}
+        {!showDesign && isIntapp   && <CaseStudy onNavigate={navigate} onModeChange={setMode} />}
+        {!showDesign && isSyracuse && <SyracuseCaseStudy onModeChange={setMode} />}
+        {!showDesign && isArtifact && <ArtifactCaseStudy onModeChange={setMode} />}
         {isDeepDive && <UDSDeepDive onNavigate={navigate} />}
         {isCLI      && <CLIDeepDive onNavigate={navigate} />}
-        {isHome     && <><Hero crownProgress={crownProgress} mode={mode} theme={theme} /><CaseStudyIndex onNavigate={navigate} /></>}
-      </main>
-      <Footer />
+        {isHome     && <><Hero mode={mode} onModeChange={changeMode} onNavigate={navigate} /><CaseStudyIndex mode={mode} onNavigate={navigate} /></>}
+        <Footer />
+      </Frame>
     </>
   )
 }

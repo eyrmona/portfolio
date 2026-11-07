@@ -1,10 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
 import './CaseStudy.css'
+import './DesignCaseStudy.css'
+import { SideSwitch } from './DesignCaseStudy'
+import type { Mode } from '../mode'
 import './CaseStudyIndex.css'
 import udsLogo from '../assets/UDSLogo.svg'
 
 interface CaseStudyProps {
   onNavigate: (path: string) => void
+  onModeChange: (mode: Mode) => void
 }
 
 const navSections = [
@@ -20,7 +24,7 @@ const navSections = [
   { id: 'impact',        num: '10', name: 'Impact' },
 ]
 
-export default function CaseStudy({ onNavigate }: CaseStudyProps) {
+export default function CaseStudy({ onNavigate, onModeChange }: CaseStudyProps) {
   const [activeSection, setActiveSection] = useState('problem')
   const [visitedSections, setVisitedSections] = useState<Set<string>>(new Set())
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -75,6 +79,8 @@ export default function CaseStudy({ onNavigate }: CaseStudyProps) {
           </svg>
           All Case Studies
         </a>
+
+        <SideSwitch current="engineering" onModeChange={onModeChange} />
 
         {/* Header */}
         <header className="cs-header">

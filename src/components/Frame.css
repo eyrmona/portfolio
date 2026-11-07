@@ -1,0 +1,391 @@
+/* ── Frame geometry, shared with pages that pin things to the viewport ── */
+:root {
+  --gutter: 14px;
+  --rail: 88px;
+  --frame-top: calc(var(--gutter) + 1px);
+  --frame-bottom: calc(var(--gutter) + 1px);
+  --frame-left: calc(var(--gutter) + 1px + var(--rail));
+  --frame-right: calc(var(--gutter) + 1px + var(--rail));
+  --bar: 72px;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --gutter: 0px;
+    --frame-top: 60px;
+    --frame-bottom: 0px;
+    --frame-left: 0px;
+    --frame-right: 0px;
+    --bar: 64px;
+  }
+}
+
+/* The outer rule stays put while the page scrolls inside it */
+.frame-chrome {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  border: var(--gutter) solid var(--color-bg);
+  transition: border-color 0.25s ease;
+}
+
+.frame-chrome::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-rule);
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail);
+  min-height: calc(100vh - 2 * var(--gutter));
+  margin: var(--gutter);
+  border: 1px solid var(--color-rule);
+}
+
+.frame-main {
+  min-width: 0;
+}
+
+/* ── Rails ── */
+.rail--left  { border-right: 1px solid var(--color-rule); }
+.rail--right { border-left: 1px solid var(--color-rule); }
+
+.rail-inner {
+  position: sticky;
+  top: var(--frame-top);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 2 * var(--gutter) - 2px);
+}
+
+.rail-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 92px;
+  padding: 1rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a.rail-cell:hover,
+button.rail-cell:hover {
+  color: var(--color-text-primary);
+  background: var(--color-accent-subtle);
+}
+
+.rail-cell:focus-visible,
+.mode-switch-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -5px;
+}
+
+.rail-home {
+  min-height: 116px;
+}
+
+.rail-crown {
+  display: block;
+  width: 42px;
+  height: auto;
+}
+
+.rail-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.rail-cell--grow {
+  flex: 1;
+}
+
+.rail-cell--end {
+  border-bottom: 0;
+}
+
+.rail-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── Top bar over the page: who, where, and which side ── */
+.frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--bar);
+  padding-left: 1.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.frame-bar-id {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.frame-bar-id strong {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Design / Engineering as two full-height blocks in the bar's corner */
+.mode-switch {
+  display: flex;
+  align-self: stretch;
+  flex-shrink: 0;
+  border-left: 1px solid var(--color-rule);
+}
+
+.mode-switch-option {
+  min-width: 9.5rem;
+  padding: 0 1.75rem;
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.mode-switch-option + .mode-switch-option {
+  border-left: 1px solid var(--color-rule);
+}
+
+.mode-switch-option:hover {
+  color: var(--color-text-primary);
+  background: var(--color-accent-subtle);
+}
+
+.mode-switch-option[aria-pressed='true'] {
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  cursor: default;
+}
+
+/* ── Menu drawer ── */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 16, 33, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.drawer-overlay--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 86vw);
+  background: var(--color-bg);
+  border-right: 1px solid var(--color-rule);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
+}
+
+.drawer--open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 1.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.drawer-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.drawer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  background: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.drawer-close:hover {
+  background: var(--color-accent-subtle);
+}
+
+.drawer-links {
+  list-style: none;
+  overflow-y: auto;
+}
+
+.drawer-links a {
+  display: block;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.drawer-links a:hover {
+  color: var(--color-text-primary);
+  background: var(--color-accent-subtle);
+}
+
+.drawer-sub a {
+  padding-left: 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+.drawer-sub--deep a {
+  padding-left: 3.5rem;
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer--open { transition: visibility 0s; }
+}
+
+/* ── Tablets and phones: the left rail becomes a top bar ── */
+@media (max-width: 899px) {
+  .frame-chrome {
+    display: none;
+  }
+
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    border: 0;
+  }
+
+  .rail--left {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-right: 0;
+    background: var(--color-bg);
+    transition: background-color 0.25s ease;
+  }
+
+  .rail--right {
+    display: none;
+  }
+
+  .rail-inner {
+    position: static;
+    flex-direction: row;
+    height: 60px;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .rail-cell {
+    flex-direction: row;
+    width: auto;
+    min-height: 0;
+    padding: 0 1rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-rule);
+  }
+
+  .rail-home {
+    width: 64px;
+    min-height: 0;
+  }
+
+  .rail-crown {
+    width: 30px;
+  }
+
+  .rail-cell--grow,
+  .rail-cell--end {
+    display: none;
+  }
+
+  .rail-btn {
+    margin-left: auto;
+    border-right: 0;
+    border-left: 1px solid var(--color-rule);
+  }
+
+  .frame-bar {
+    padding-left: 1.25rem;
+  }
+
+  .mode-switch-option {
+    min-width: 0;
+    padding: 0 1.1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .rail-btn .rail-label {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .mode-switch-option {
+    padding: 0 0.7rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+  }
+
+  .rail-btn .rail-label {
+    display: none;
+  }
+}

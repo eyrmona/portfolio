@@ -1,81 +1,232 @@
 import './Hero.css'
-import TokenButtonDemo from './TokenButtonDemo'
 import type { Mode } from '../mode'
+import featureDesign from '../assets/work/ia-jupiter.webp'
+import sideDesign from '../assets/work/helm-direction.webp'
+import featureEngineering from '../assets/uds/storybook-packages.png'
+import sideEngineering from '../assets/uds/tokens-palette.png'
 
-const HERO_CONTENT: Record<Mode, { eyebrow: string; bio: string; tags: string[] }> = {
+interface Item { title: string; text: string; link?: { label: string; path: string } }
+interface Shot { src: string; alt: string; caption: string; link: { label: string; path: string } }
+
+interface HomeContent {
+  side: string
+  ticker: string[]
+  count: string
+  intro: { title: string; role: string; body: string[] }
+  feature: Shot
+  aside: Shot
+  listTitle: string
+  list: Item[]
+}
+
+const CONTENT: Record<Mode, HomeContent> = {
   design: {
-    eyebrow: 'Design Systems + Product Design',
-    bio:
-      'I design the systems behind great products: foundations, component libraries, and the ' +
-      'patterns teams reach for every day. I partner with product teams to turn complex, real-world ' +
-      'workflows into interfaces that are clear, consistent, and accessible, and I set up the ' +
-      'governance that keeps them that way as products grow.',
-    tags: [
-      'Design Systems', 'Product Design', 'Figma', 'Component Design', 'Design Tokens',
-      'Interaction Design', 'Prototyping', 'Accessibility', 'Documentation', 'Governance',
+    side: 'Design',
+    ticker: [
+      'Design systems', 'Product design', 'Figma', 'Component design', 'Design tokens',
+      'Interaction design', 'Prototyping', 'Accessibility', 'Documentation', 'Governance',
+    ],
+    count: '4 case studies',
+    intro: {
+      title: 'Hi, I’m Aimee.',
+      role: 'Design systems + product design',
+      body: [
+        'I’m a product designer, and design systems are where I do my best work. Foundations, ' +
+          'component libraries, the patterns teams reach for every day: that’s my corner of the world.',
+        'Most projects start out messy. There’s a real workflow, plenty of edge cases, and a few teams ' +
+          'who’ve each solved the same problem their own way. I like sitting with that mess until it ' +
+          'turns into one clear, accessible pattern everyone can use.',
+        'And I stick around after launch. A system only stays consistent if someone looks after it, so ' +
+          'I set up the documentation and governance that keep it healthy as the product grows.',
+      ],
+    },
+    feature: {
+      src: featureDesign,
+      alt: 'AI assistant chat returning a table of potential acquisitions',
+      caption: 'Intapp: an AI assistant returning structured results in a system table.',
+      link: { label: 'Read the Intapp case study', path: '/case-study/intapp' },
+    },
+    aside: {
+      src: sideDesign,
+      alt: 'Helm style tile with typography, color scales and components',
+      caption: 'Helm CFO style tile: type, color scales, and core components.',
+      link: { label: 'Read', path: '/case-study/helm' },
+    },
+    listTitle: 'What I do',
+    list: [
+      {
+        title: 'Design systems',
+        text: 'Foundations, tokens and components that teams actually want to use.',
+        link: { label: 'Intapp', path: '/case-study/intapp' },
+      },
+      {
+        title: 'Product design',
+        text: 'Complicated, real-world workflows turned into screens that make sense.',
+        link: { label: 'Helm CFO', path: '/case-study/helm' },
+      },
+      {
+        title: 'Accessibility',
+        text: 'Contrast, focus and keyboard support planned in from the start, not patched on later.',
+      },
+      {
+        title: 'Documentation & governance',
+        text: 'Guidelines and a contribution process that keep the system consistent as it grows.',
+        link: { label: 'UDS deep dive', path: '/case-study/intapp/deep-dive' },
+      },
     ],
   },
   engineering: {
-    eyebrow: 'Design System Engineering',
-    bio:
-      'I build the infrastructure that turns design into production code: token pipelines, ' +
-      'multi-framework component libraries, and the tooling that helps teams ship on-system by ' +
-      'default. From mono-repo architecture and CI/CD to AI-powered developer tools, I write the ' +
-      'code that lets a design system scale.',
-    tags: [
-      'Web Components', 'Stencil', 'React', 'Angular', 'TypeScript', 'SCSS',
-      'Design Tokens', 'Monorepo', 'CI/CD', 'AI Tooling',
+    side: 'Engineering',
+    ticker: [
+      'Web components', 'Stencil', 'React', 'Angular', 'TypeScript', 'SCSS',
+      'Design tokens', 'Monorepo', 'CI/CD', 'AI tooling',
+    ],
+    count: '3 case studies',
+    intro: {
+      title: 'Hi, I’m Aimee.',
+      role: 'Design system engineering',
+      body: [
+        'On this side of my work, I’m the one turning the design system into code that ships.',
+        'I build token pipelines, component libraries that work in React, Angular and plain web ' +
+          'components, and the tooling that helps teams stay on-system without having to think about it.',
+        'I also care about the less glamorous parts: monorepo setup, CI/CD, and lately AI-powered ' +
+          'tools that take the busywork out of using a system.',
+      ],
+    },
+    feature: {
+      src: featureEngineering,
+      alt: 'Uniform Storybook showing how to use the web components in Angular',
+      caption: 'Uniform Storybook: one Stencil codebase published for Web Components, React, and React-Next.',
+      link: { label: 'Read the Uniform case study', path: '/case-study/intapp' },
+    },
+    aside: {
+      src: sideEngineering,
+      alt: 'Uniform token palette in Storybook',
+      caption: 'Token layers in Storybook: global, semantic, and component.',
+      link: { label: 'Read', path: '/case-study/intapp/deep-dive' },
+    },
+    listTitle: 'What I build',
+    list: [
+      {
+        title: 'Component libraries',
+        text: 'Authored once in Stencil, published as web components, React and React-Next packages.',
+        link: { label: 'UDS deep dive', path: '/case-study/intapp/deep-dive' },
+      },
+      {
+        title: 'Design tokens',
+        text: 'Global, semantic and component layers, so switching light and dark mode is a variable swap.',
+      },
+      {
+        title: 'Quality gates',
+        text: 'Unit tests for every component, with coverage tracked in Storybook and enforced in CI.',
+      },
+      {
+        title: 'Developer tooling',
+        text: 'create-intapp-app, a CLI that starts new projects with the system already wired in.',
+        link: { label: 'CLI deep dive', path: '/case-study/intapp/cli' },
+      },
     ],
   },
 }
 
-export default function Hero({
-  crownProgress = 0,
-  mode = 'design',
-  theme = 'light',
-}: {
-  crownProgress?: number
-  mode?: Mode
-  theme?: 'dark' | 'light'
-}) {
-  const content = HERO_CONTENT[mode]
+interface HeroProps {
+  mode: Mode
+  onModeChange: (mode: Mode) => void
+  onNavigate: (path: string) => void
+}
+
+export default function Hero({ mode, onModeChange, onNavigate }: HeroProps) {
+  const c = CONTENT[mode]
+  const other: Mode = mode === 'design' ? 'engineering' : 'design'
+
+  const go = (path: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    onNavigate(path)
+  }
 
   return (
-    <section className="hero" id="about">
-      <div className="hero-inner">
-        <AimLogo className="hero-logo" crownProgress={crownProgress} />
-        {/* Keyed by mode so the copy re-runs its fade-in on each switch */}
-        <div className="hero-copy" key={mode}>
-          <div className="hero-eyebrow">{content.eyebrow}</div>
-          <h1 className="hero-name">Aimee Maroney</h1>
-          <p className="hero-bio">{content.bio}</p>
-          <div className="hero-tags">
-            {content.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}
+    <section className="home" id="about">
+      <div className="home-side">
+
+        <div className="home-cell home-mark">
+          <AimLogo className="hero-logo" />
+        </div>
+
+        <figure className="home-cell home-aside" key={`aside-${mode}`}>
+          <a href={c.aside.link.path} onClick={go(c.aside.link.path)} className="home-aside-img">
+            <img src={c.aside.src} alt={c.aside.alt} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{c.aside.caption}</figcaption>
+        </figure>
+
+        <a href="mailto:aimee.maroney@gmail.com" className="home-cell home-mail">
+          <span>aimee.maroney@gmail.com</span>
+          <span className="home-mail-cta">Email</span>
+        </a>
+      </div>
+
+      <div className="home-center">
+        <header className="home-mast">
+          <h1 className="home-name">Aimee Maroney</h1>
+          <p className="home-ticker">{c.ticker.join('  ·  ')}</p>
+          <div className="home-status">
+            <p>
+              You’re on the <strong>{c.side.toLowerCase()}</strong> side.{' '}
+              <button type="button" className="home-switch" onClick={() => onModeChange(other)}>
+                See the {other} side
+              </button>
+            </p>
+            <a href="/#case-study" onClick={go('/#case-study')}>{c.count}</a>
+          </div>
+        </header>
+
+        {/* Keyed by mode so the content fades in on each switch */}
+        <div className="home-body" key={mode}>
+          <div className="home-intro">
+            <h2>{c.intro.title}</h2>
+            <p className="home-role">{c.intro.role}</p>
+            {c.intro.body.map((p, i) => <p key={i}>{p}</p>)}
+            <div className="home-actions">
+              <a href="/#case-study" className="btn-primary" onClick={go('/#case-study')}>See my work</a>
+              <a href="mailto:aimee.maroney@gmail.com" className="btn-secondary">Say hello</a>
+            </div>
+          </div>
+
+          <figure className="home-feature">
+            <a href={c.feature.link.path} onClick={go(c.feature.link.path)} className="home-feature-img">
+              <img src={c.feature.src} alt={c.feature.alt} decoding="async" />
+            </a>
+            <figcaption>
+              {c.feature.caption}{' '}
+              <a href={c.feature.link.path} onClick={go(c.feature.link.path)}>{c.feature.link.label}</a>
+            </figcaption>
+          </figure>
+
+          <div className="home-list">
+            <h3>{c.listTitle}</h3>
+            <ul>
+              {c.list.map(item => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <span>{item.text}</span>
+                  {item.link && (
+                    <a href={item.link.path} onClick={go(item.link.path)}>See {item.link.label}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <div className="hero-actions">
-          <a href="#case-study" className="btn-primary">View Case Studies</a>
-          <a href="mailto:aimee.maroney@gmail.com" className="btn-secondary">Get in Touch</a>
-        </div>
-      </div>
-      <div className="hero-graphic">
-        <TokenButtonDemo theme={theme} />
       </div>
     </section>
   )
 }
 
-function AimLogo({ className, crownProgress = 0 }: { className?: string; crownProgress?: number }) {
+function AimLogo({ className }: { className?: string }) {
   return (
     <svg className={className} width="98" height="136" viewBox="0 0 98 136" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       {/* Red → accent, Black → currentColor */}
-      <g
-        className="logo-crown-wrap"
-        style={{
-          opacity: 1 - crownProgress * 0.85,
-          transform: `scale(${1 - crownProgress * 0.25}) translateY(${-crownProgress * 16}px)`,
-        }}
-      >
+      <g>
         <g className="logo-a">
           <path d="M48.8356 0L3.10181 62.162H8.4907L48.8356 7.98843L88.7268 62.1094H95.0081L48.8356 0Z" fill="var(--color-accent)"/>
           <path d="M49.0549 29.7334L43.8335 34.9548L49.0549 40.1762L54.2763 34.9548L49.0549 29.7334Z" fill="var(--color-accent)"/>

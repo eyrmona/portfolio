@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import './CaseStudy.css'
+import './DesignCaseStudy.css'
+import { SideSwitch } from './DesignCaseStudy'
+import type { Mode } from '../mode'
 import './CaseStudyIndex.css'
 
 const navSections = [
@@ -13,7 +16,7 @@ const navSections = [
   { id: 'ae-impact',     num: '08', name: 'Impact' },
 ]
 
-export default function ArtifactCaseStudy() {
+export default function ArtifactCaseStudy({ onModeChange }: { onModeChange: (mode: Mode) => void }) {
   const [activeSection, setActiveSection] = useState('ae-problem')
   const [visitedSections, setVisitedSections] = useState<Set<string>>(new Set())
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -68,6 +71,8 @@ export default function ArtifactCaseStudy() {
           </svg>
           All Case Studies
         </a>
+
+        <SideSwitch current="engineering" onModeChange={onModeChange} />
 
         {/* Header */}
         <header className="cs-header">

@@ -1,10 +1,22 @@
 import './CaseStudyIndex.css'
+import type { Mode } from '../mode'
+import { designCaseStudies } from '../content/designCaseStudies'
 
 interface Props {
+  mode: Mode
   onNavigate: (path: string) => void
 }
 
-const caseStudies = [
+interface Card {
+  path: string
+  meta: string
+  title: string
+  desc: string
+  tags: string[]
+  image?: string
+}
+
+const engineeringCaseStudies: Card[] = [
   {
     path: '/case-study/intapp',
     meta: '2022–2026 · Intapp · Design Engineering Lead',
@@ -28,7 +40,11 @@ const caseStudies = [
   },
 ]
 
-export default function CaseStudyIndex({ onNavigate }: Props) {
+const designCards: Card[] = designCaseStudies.map(cs => ({ path: cs.path, ...cs.card }))
+
+export default function CaseStudyIndex({ mode, onNavigate }: Props) {
+  const caseStudies = mode === 'design' ? designCards : engineeringCaseStudies
+
   const go = (path: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
     onNavigate(path)
@@ -37,9 +53,9 @@ export default function CaseStudyIndex({ onNavigate }: Props) {
   return (
     <section className="cs-index" id="case-study">
       <div className="cs-index-container">
-        <div className="cs-index-eyebrow">Case Studies</div>
+        <div className="cs-index-eyebrow">Case Studies · {mode === 'design' ? 'Design' : 'Engineering'}</div>
         <h2 className="cs-index-heading">Selected work</h2>
-        <div className="cs-index-grid">
+        <div className={`cs-index-grid${mode === 'design' ? ' cs-index-grid--design' : ''}`} key={mode}>
           {caseStudies.map(cs => (
             <a
               key={cs.path}
@@ -47,6 +63,11 @@ export default function CaseStudyIndex({ onNavigate }: Props) {
               href={cs.path}
               onClick={go(cs.path)}
             >
+              {cs.image && (
+                <div className="cs-index-card-thumb">
+                  <img src={cs.image} alt="" loading="lazy" decoding="async" />
+                </div>
+              )}
               <div className="cs-index-card-meta">{cs.meta}</div>
               <h3 className="cs-index-card-title">{cs.title}</h3>
               <p className="cs-index-card-desc">{cs.desc}</p>

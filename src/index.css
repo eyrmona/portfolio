@@ -18,6 +18,7 @@
   --color-accent-hover: #e8f06a;
   --color-tag-bg: rgba(219, 230, 76, 0.1);
   --color-tag-border: rgba(219, 230, 76, 0.3);
+  --color-rule: rgba(246, 247, 237, 0.42);  /* frame lines */
 }
 
 /* ── Light mode ── */
@@ -37,6 +38,7 @@
   --color-accent-hover: #152f6e;
   --color-tag-bg: rgba(30, 72, 143, 0.07);
   --color-tag-border: rgba(30, 72, 143, 0.2);
+  --color-rule: #001F3F;                    /* frame lines */
 }
 
 *, *::before, *::after {
