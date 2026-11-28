@@ -22,7 +22,7 @@ import suHomeDesktop from '../assets/work/su-home-desktop.webp'
 import suHomeMobile from '../assets/work/su-home-mobile.webp'
 import suWireframe from '../assets/work/su-wireframe.webp'
 
-import ahBroncos from '../assets/work/ah-broncos.webp'
+import ahAthleticsNews from '../assets/work/ah-athletics-news.webp'
 import ahStats from '../assets/work/ah-stats.webp'
 import ahRoster from '../assets/work/ah-roster.webp'
 import ahBusiness from '../assets/work/ah-business.webp'
@@ -291,9 +291,9 @@ const apphammer: DesignCaseStudyData = {
   ],
   hasEngineeringSide: true,
   cover: {
-    src: ahBroncos,
-    alt: 'Athletics team homepage with a photo grid and navigation',
-    caption: 'Athletics team homepage template.',
+    src: ahAthleticsNews,
+    alt: 'Delhi Broncos men’s basketball page with sport navigation and a top stories layout',
+    caption: 'Athletics team page template: sport navigation and top stories.',
     frame: 'browser',
   },
   sections: [
@@ -355,7 +355,7 @@ const apphammer: DesignCaseStudyData = {
     title: 'AppHammer — Templates for Schools, Teams, and Businesses',
     desc: 'Website templates for athletics and small businesses, plus a site-builder onboarding flow that turns a logo into a finished site.',
     tags: ['Templates', 'Onboarding Flow', 'Site Builder', 'Athletics'],
-    image: ahBroncos,
+    image: ahAthleticsNews,
   },
 }
 

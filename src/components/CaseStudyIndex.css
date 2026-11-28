@@ -80,14 +80,16 @@
   gap: 0.4rem;
 }
 
+/* Square chips, matching the skills bar on the home page */
 .cs-index-card-tag {
+  flex-grow: 1;
+  text-align: center;
+  padding: 0.35em 0.6em;
+  border: 1px solid var(--color-rule);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--color-accent);
-  background: var(--color-tag-bg);
-  border: 1px solid var(--color-tag-border);
-  border-radius: 100px;
-  padding: 0.25em 0.75em;
+  line-height: 1.2;
+  color: var(--color-text-primary);
 }
 
 .cs-index-card-cta {

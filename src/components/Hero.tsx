@@ -139,36 +139,27 @@ export default function Hero({ mode, onModeChange, onNavigate }: HeroProps) {
             ))}
           </ul>
         </div>
-
-        <a href="mailto:aimee.maroney@gmail.com" className="home-cell home-mail">
-          <span>aimee.maroney@gmail.com</span>
-          <span className="home-mail-cta">Email</span>
-        </a>
       </div>
 
       <div className="home-center">
-        <header className="home-mast">
-          <h1 className="home-name">Aimee Maroney</h1>
-          <div className="home-status">
-            <p>
-              You’re on the <strong>{c.side.toLowerCase()}</strong> side.{' '}
-              <button type="button" className="home-switch" onClick={() => onModeChange(other)}>
-                See the {other} side
-              </button>
-            </p>
-            <a href="/#case-study" onClick={go('/#case-study')}>{c.count}</a>
-          </div>
-        </header>
-
         {/* Keyed by mode so the content fades in on each switch */}
         <div className="home-body" key={mode}>
           <div className="home-intro">
-            <h2>{c.intro.title}</h2>
+            <h1>{c.intro.title}</h1>
             <p className="home-role">{c.intro.role}</p>
             {c.intro.body.map((p, i) => <p key={i}>{p}</p>)}
             <div className="home-actions">
               <a href="/#case-study" className="btn-primary" onClick={go('/#case-study')}>See my work</a>
               <a href="mailto:aimee.maroney@gmail.com" className="btn-secondary">Say hello</a>
+            </div>
+            <div className="home-status">
+              <p>
+                You’re on the <strong>{c.side.toLowerCase()}</strong> side.{' '}
+                <button type="button" className="home-switch" onClick={() => onModeChange(other)}>
+                  See the {other} side
+                </button>
+              </p>
+              <a href="/#case-study" onClick={go('/#case-study')}>{c.count}</a>
             </div>
           </div>
 
