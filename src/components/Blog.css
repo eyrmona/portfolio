@@ -199,6 +199,16 @@
   margin-bottom: 1rem;
 }
 
+/* The subtitle under the article title */
+.blog-article-dek {
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
 /* Article body rendered from Markdown */
 .blog-prose {
   font-size: 1.0625rem;
@@ -329,6 +339,12 @@
 }
 
 @media (max-width: 700px) {
+  /* Code scrolls sideways inside its box; a smaller size shows more of each line */
+  .blog-prose pre {
+    padding: 1rem;
+    font-size: 0.875rem;
+  }
+
   .blog-page {
     padding: 3rem 1.5rem 5rem;
   }

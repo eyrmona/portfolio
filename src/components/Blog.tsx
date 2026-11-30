@@ -102,6 +102,7 @@ export function BlogArticle({ post, onNavigate }: { post: Post; onNavigate: Navi
       <header className="blog-article-head">
         <Meta post={post} />
         <h1 className="blog-page-title">{post.title}</h1>
+        {post.summary && <p className="blog-article-dek">{post.summary}</p>}
         {post.tags.length > 0 && <span className="blog-tags">{post.tags.map(t => <span key={t}>{t}</span>)}</span>}
       </header>
       <div className="blog-prose" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
