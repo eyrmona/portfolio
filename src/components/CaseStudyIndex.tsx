@@ -6,6 +6,7 @@ import menuCover from '../assets/decks/menu/menu-card.webp'
 
 interface Props {
   mode: Mode
+  onModeChange: (mode: Mode) => void
   onNavigate: (path: string) => void
 }
 
@@ -71,8 +72,9 @@ const designDeckCards: Card[] = [
 
 const designCards: Card[] = [...designDeckCards, ...designCaseStudies.map(cs => ({ path: cs.path, ...cs.card }))]
 
-export default function CaseStudyIndex({ mode, onNavigate }: Props) {
+export default function CaseStudyIndex({ mode, onModeChange, onNavigate }: Props) {
   const caseStudies = mode === 'design' ? designCards : engineeringCaseStudies
+  const other: Mode = mode === 'design' ? 'engineering' : 'design'
 
   const go = (path: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
@@ -82,8 +84,18 @@ export default function CaseStudyIndex({ mode, onNavigate }: Props) {
   return (
     <section className="cs-index" id="case-study">
       <div className="cs-index-container">
-        <div className="cs-index-eyebrow">Case Studies · {mode === 'design' ? 'Design' : 'Engineering'}</div>
-        <h2 className="cs-index-heading">Selected work</h2>
+        <div className="cs-index-head">
+          <div>
+            <div className="cs-index-eyebrow">Case Studies · {mode === 'design' ? 'Design' : 'Engineering'}</div>
+            <h2 className="cs-index-heading">Selected work</h2>
+          </div>
+          <p className="cs-index-side">
+            {caseStudies.length} case studies on the <strong>{mode}</strong> side.{' '}
+            <button type="button" className="cs-index-switch" onClick={() => onModeChange(other)}>
+              See the {other} side
+            </button>
+          </p>
+        </div>
         <div className={`cs-index-grid${mode === 'design' ? ' cs-index-grid--design' : ''}`} key={mode}>
           {caseStudies.map(cs => (
             <a

@@ -1,0 +1,339 @@
+/* ── Blog: home section, list page and article ── */
+
+.blog-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.blog-tags span {
+  padding: 0.35em 0.6em;
+  border: 1px solid var(--color-rule);
+  background: var(--color-accent-subtle);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+/* Home: the latest articles in the intro column, styled like "What I build" */
+.blog-home {
+  margin-top: 2.75rem;
+  animation: blog-in 0.4s ease-out;
+}
+
+.blog-home-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-text-primary);
+}
+
+.blog-home-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.blog-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.blog-home .blog-item + .blog-item {
+  border-top-color: var(--color-border-subtle);
+}
+
+.blog-home .blog-item a {
+  margin-inline: -1rem;
+  padding: 1.5rem 1rem;
+}
+
+.blog-home .blog-item-title {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+}
+
+.blog-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.blog-item + .blog-item {
+  border-top: 1px solid var(--color-rule);
+}
+
+.blog-item a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 2rem clamp(1.5rem, 3.5vw, 3.5rem);
+  color: inherit;
+  transition: background-color 0.2s ease;
+}
+
+.blog-item a:hover {
+  background: var(--color-accent-subtle);
+}
+
+.blog-item a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+
+.blog-item-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.blog-item-summary {
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.blog-item-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  transition: gap 0.2s;
+}
+
+.blog-item a:hover .blog-item-cta {
+  gap: 0.75rem;
+}
+
+/* /blog and /blog/:slug */
+.blog-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+.blog-page .cs-back {
+  margin-bottom: 2.5rem;
+}
+
+.blog-page-title {
+  margin: 0.75rem 0 1.25rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.blog-page-intro {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.blog-list--page {
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.blog-list--page .blog-item a {
+  padding-inline: 0;
+}
+
+.blog-list--page .blog-item a:hover {
+  background: none;
+}
+
+.blog-list--page .blog-item a:hover .blog-item-title {
+  color: var(--color-accent);
+}
+
+.blog-article-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.blog-article-head .blog-page-title {
+  margin-bottom: 1rem;
+}
+
+/* Article body rendered from Markdown */
+.blog-prose {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+.blog-prose > * + * {
+  margin-top: 1.4em;
+}
+
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.blog-prose h2 {
+  margin-top: 2.75em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--color-rule);
+  font-size: 1.625rem;
+}
+
+.blog-prose h3 {
+  margin-top: 2.25em;
+  font-size: 1.25rem;
+}
+
+.blog-prose h2 + *,
+.blog-prose h3 + *,
+.blog-prose h4 + * {
+  margin-top: 0.75em;
+}
+
+.blog-prose strong {
+  color: var(--color-text-primary);
+}
+
+.blog-prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.4em;
+}
+
+.blog-prose li + li {
+  margin-top: 0.4em;
+}
+
+.blog-prose li::marker {
+  color: var(--color-accent);
+}
+
+.blog-prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.blog-prose code {
+  padding: 0.1em 0.35em;
+  background: var(--color-accent-subtle);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.875em;
+  color: var(--color-text-primary);
+}
+
+.blog-prose pre {
+  overflow-x: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface);
+  line-height: 1.6;
+}
+
+.blog-prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.blog-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.blog-prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.blog-article-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.blog-article-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@keyframes blog-in {
+  from { opacity: 0.001; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-home { animation: none; }
+}
+
+@media (max-width: 700px) {
+  .blog-page {
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .blog-item a {
+    padding: 1.75rem 1.5rem;
+  }
+}

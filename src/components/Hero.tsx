@@ -4,9 +4,7 @@ import type { Mode } from '../mode'
 interface Item { title: string; text: string; link?: { label: string; path: string } }
 
 interface HomeContent {
-  side: string
   ticker: string[]
-  count: string
   intro: { title: string; role: string; body: string[] }
   listTitle: string
   list: Item[]
@@ -14,12 +12,10 @@ interface HomeContent {
 
 const CONTENT: Record<Mode, HomeContent> = {
   design: {
-    side: 'Design',
     ticker: [
       'Design systems', 'Product design', 'Figma', 'Component design', 'Design tokens',
       'Interaction design', 'Prototyping', 'Accessibility', 'Documentation', 'Governance',
     ],
-    count: '5 case studies',
     intro: {
       title: 'Hi, I’m Aimee.',
       role: 'Design systems + product design',
@@ -58,12 +54,10 @@ const CONTENT: Record<Mode, HomeContent> = {
     ],
   },
   engineering: {
-    side: 'Engineering',
     ticker: [
       'Web components', 'Stencil', 'React', 'Angular', 'TypeScript', 'SCSS',
       'Design tokens', 'Monorepo', 'CI/CD', 'AI tooling',
     ],
-    count: '4 case studies',
     intro: {
       title: 'Hi, I’m Aimee.',
       role: 'Design system engineering',
@@ -102,13 +96,13 @@ const CONTENT: Record<Mode, HomeContent> = {
 
 interface HeroProps {
   mode: Mode
-  onModeChange: (mode: Mode) => void
   onNavigate: (path: string) => void
+  /** Shown in the center column under the intro (the latest articles) */
+  children?: React.ReactNode
 }
 
-export default function Hero({ mode, onModeChange, onNavigate }: HeroProps) {
+export default function Hero({ mode, onNavigate, children }: HeroProps) {
   const c = CONTENT[mode]
-  const other: Mode = mode === 'design' ? 'engineering' : 'design'
 
   const go = (path: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
@@ -154,18 +148,10 @@ export default function Hero({ mode, onModeChange, onNavigate }: HeroProps) {
               <a href="/#case-study" className="btn-primary" onClick={go('/#case-study')}>See my work</a>
               <a href="mailto:aimee.maroney@gmail.com" className="btn-secondary">Say hello</a>
             </div>
-            <div className="home-status">
-              <p>
-                You’re on the <strong>{c.side.toLowerCase()}</strong> side.{' '}
-                <button type="button" className="home-switch" onClick={() => onModeChange(other)}>
-                  See the {other} side
-                </button>
-              </p>
-              <a href="/#case-study" onClick={go('/#case-study')}>{c.count}</a>
-            </div>
           </div>
 
         </div>
+        {children}
       </div>
     </section>
   )

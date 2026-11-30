@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Mode } from '../mode'
+import { postsFor } from '../content/blog'
 import './Frame.css'
 
 interface FrameProps {
@@ -20,6 +21,8 @@ const LINKEDIN = 'https://linkedin.com/in/aimeemaroney'
 export default function Frame({ mode, onModeChange, onNavigate, children }: FrameProps) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const close = () => setDrawerOpen(false)
+  // The blog link shows on a side once it has at least one article
+  const hasBlog = postsFor(mode).length > 0
 
   const goTo = (path: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
@@ -102,6 +105,12 @@ export default function Frame({ mode, onModeChange, onNavigate, children }: Fram
 
             <div className="rail-cell rail-cell--grow" aria-hidden="true" />
 
+            {hasBlog && (
+              <a href="/blog" className="rail-cell rail-btn" onClick={goTo('/blog')}>
+                <PenIcon />
+                <span className="rail-label">blog</span>
+              </a>
+            )}
             <a href={EMAIL} className="rail-cell rail-btn">
               <MailIcon />
               <span className="rail-label">contact</span>
@@ -141,6 +150,7 @@ export default function Frame({ mode, onModeChange, onNavigate, children }: Fram
               <a href={link.path} onClick={(e) => { goTo(link.path)(e); close() }}>{link.label}</a>
             </li>
           ))}
+          {hasBlog && <li><a href="/blog" onClick={(e) => { goTo('/blog')(e); close() }}>Blog</a></li>}
           <li><a href="/resume" onClick={(e) => { goTo('/resume')(e); close() }}>Résumé</a></li>
           <li><a href={LINKEDIN} target="_blank" rel="noreferrer" onClick={close}>LinkedIn</a></li>
           <li><a href={EMAIL} onClick={close}>Contact</a></li>
@@ -222,6 +232,15 @@ function DocIcon() {
     <svg {...iconProps}>
       <path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5L14 3Z" />
       <path d="M14 3v4.5h4.5M9 12h6M9 15.5h6" />
+    </svg>
+  )
+}
+
+function PenIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M15.5 4.5l4 4L9 19H5v-4L15.5 4.5Z" />
+      <path d="M13 7l4 4M13 19.5h6.5" />
     </svg>
   )
 }

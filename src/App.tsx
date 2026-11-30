@@ -9,6 +9,8 @@ import Deck from './components/deck/Deck'
 import { uniformSlides } from './content/decks/uniform'
 import { cliSlides } from './content/decks/cli'
 import { menuSlides } from './content/decks/menu'
+import { BlogSection, BlogIndex, BlogArticle, NotFound } from './components/Blog'
+import { postBySlug } from './content/blog'
 import Footer from './components/Footer'
 import DesignCaseStudy from './components/DesignCaseStudy'
 import { designCaseStudyByPath } from './content/designCaseStudies'
@@ -98,7 +100,10 @@ export default function App() {
   const isSyracuse = path === '/case-study/syracuse'
   const isArtifact = path === '/case-study/artifact'
   const isHelm = path === '/case-study/helm'
-  const isHome = !isResume && !isUniform && !isCLI && !isMenu && !isSyracuse && !isArtifact && !isHelm
+  const isBlog = path === '/blog' || path === '/blog/'
+  const articleSlug = path.startsWith('/blog/') ? path.slice(6).replace(/\/$/, '') : ''
+  const isArticle = !!articleSlug
+  const isHome = !isResume && !isUniform && !isCLI && !isMenu && !isSyracuse && !isArtifact && !isHelm && !isBlog && !isArticle
 
   // Case studies show their design or engineering side based on the current mode.
   // Helm CFO is design-only, so it always shows its design side.
@@ -118,7 +123,18 @@ export default function App() {
         {isUniform  && <Deck key={path} title="Uniform · Intapp design system" slides={uniformSlides(mode, navigate)} onNavigate={navigate} />}
         {isCLI      && <Deck key={path} title="create-intapp-app · CLI" slides={cliSlides(navigate)} onNavigate={navigate} />}
         {isMenu     && <Deck key={path} title="Menu · Uniform component" slides={menuSlides(navigate)} onNavigate={navigate} />}
-        {isHome     && <><Hero mode={mode} onModeChange={changeMode} onNavigate={navigate} /><CaseStudyIndex mode={mode} onNavigate={navigate} /></>}
+        {isBlog     && <BlogIndex mode={mode} onNavigate={navigate} />}
+        {isArticle  && (postBySlug[articleSlug]
+          ? <BlogArticle key={articleSlug} post={postBySlug[articleSlug]} onNavigate={navigate} />
+          : <NotFound onNavigate={navigate} />)}
+        {isHome     && (
+          <>
+            <Hero mode={mode} onNavigate={navigate}>
+              <BlogSection mode={mode} onNavigate={navigate} />
+            </Hero>
+            <CaseStudyIndex mode={mode} onModeChange={changeMode} onNavigate={navigate} />
+          </>
+        )}
         <Footer />
       </Frame>
     </>

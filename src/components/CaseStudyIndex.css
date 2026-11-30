@@ -23,7 +23,49 @@
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 400;
   color: var(--color-text-primary);
+}
+
+/* Heading on the left, which side you're on (and a switch) on the right */
+.cs-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
   margin-bottom: 3rem;
+}
+
+.cs-index-side {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.cs-index-side strong {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.cs-index-switch {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+.cs-index-switch:hover {
+  color: var(--color-accent-hover);
+}
+
+.cs-index-switch:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 .cs-index-grid {
