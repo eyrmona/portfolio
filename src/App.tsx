@@ -1,19 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import Frame from './components/Frame'
 import Hero from './components/Hero'
-import CaseStudy from './components/CaseStudy'
 import Resume from './components/Resume'
 import CaseStudyIndex from './components/CaseStudyIndex'
 import SyracuseCaseStudy from './components/SyracuseCaseStudy'
 import ArtifactCaseStudy from './components/ArtifactCaseStudy'
-import UDSDeepDive from './components/UDSDeepDive'
-import CLIDeepDive from './components/CLIDeepDive'
+import Deck from './components/deck/Deck'
+import { uniformSlides } from './content/decks/uniform'
+import { cliSlides } from './content/decks/cli'
+import { menuSlides } from './content/decks/menu'
 import Footer from './components/Footer'
 import DesignCaseStudy from './components/DesignCaseStudy'
 import { designCaseStudyByPath } from './content/designCaseStudies'
 import { THEME_FOR_MODE, type Mode } from './mode'
 import './App.css'
 
+
+// Old addresses for pages that became slide decks
+const REDIRECTS: Record<string, string> = {
+  '/case-study/intapp/deep-dive': '/case-study/intapp',
+  '/case-study/intapp/cli': '/case-study/cli',
+}
+
+function currentPath() {
+  const to = REDIRECTS[window.location.pathname]
+  if (to) window.history.replaceState(window.history.state, '', to)
+  return window.location.pathname
+}
 
 export default function App() {
   const [mode, setMode] = useState<Mode>(() => {
@@ -24,7 +37,7 @@ export default function App() {
     return 'design'
   })
   const theme = THEME_FOR_MODE[mode]
-  const [path, setPath] = useState(window.location.pathname)
+  const [path, setPath] = useState(currentPath)
   const scrollPositions = useRef<Record<string, number>>({})
   const pendingHash = useRef<string | null>(null)
 
@@ -35,7 +48,7 @@ export default function App() {
   }, [mode, theme])
 
   useEffect(() => {
-    const onPopState = () => setPath(window.location.pathname)
+    const onPopState = () => setPath(currentPath())
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
@@ -79,13 +92,13 @@ export default function App() {
   }
 
   const isResume = path === '/resume'
-  const isIntapp = path === '/case-study/intapp'
+  const isUniform = path === '/case-study/intapp'
+  const isCLI = path === '/case-study/cli'
+  const isMenu = path === '/case-study/menu'
   const isSyracuse = path === '/case-study/syracuse'
   const isArtifact = path === '/case-study/artifact'
-  const isDeepDive = path === '/case-study/intapp/deep-dive'
-  const isCLI = path === '/case-study/intapp/cli'
   const isHelm = path === '/case-study/helm'
-  const isHome = !isResume && !isIntapp && !isSyracuse && !isArtifact && !isDeepDive && !isCLI && !isHelm
+  const isHome = !isResume && !isUniform && !isCLI && !isMenu && !isSyracuse && !isArtifact && !isHelm
 
   // Case studies show their design or engineering side based on the current mode.
   // Helm CFO is design-only, so it always shows its design side.
@@ -100,11 +113,11 @@ export default function App() {
       <Frame mode={mode} onModeChange={changeMode} onNavigate={navigate}>
         {isResume   && <Resume />}
         {designPage}
-        {!showDesign && isIntapp   && <CaseStudy onNavigate={navigate} onModeChange={setMode} />}
         {!showDesign && isSyracuse && <SyracuseCaseStudy onModeChange={setMode} />}
         {!showDesign && isArtifact && <ArtifactCaseStudy onModeChange={setMode} />}
-        {isDeepDive && <UDSDeepDive onNavigate={navigate} />}
-        {isCLI      && <CLIDeepDive onNavigate={navigate} />}
+        {isUniform  && <Deck key={path} title="Uniform · Intapp design system" slides={uniformSlides(mode, navigate)} onNavigate={navigate} />}
+        {isCLI      && <Deck key={path} title="create-intapp-app · CLI" slides={cliSlides(navigate)} onNavigate={navigate} />}
+        {isMenu     && <Deck key={path} title="Menu · Uniform component" slides={menuSlides(navigate)} onNavigate={navigate} />}
         {isHome     && <><Hero mode={mode} onModeChange={changeMode} onNavigate={navigate} /><CaseStudyIndex mode={mode} onNavigate={navigate} /></>}
         <Footer />
       </Frame>

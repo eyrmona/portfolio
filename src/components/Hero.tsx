@@ -19,7 +19,7 @@ const CONTENT: Record<Mode, HomeContent> = {
       'Design systems', 'Product design', 'Figma', 'Component design', 'Design tokens',
       'Interaction design', 'Prototyping', 'Accessibility', 'Documentation', 'Governance',
     ],
-    count: '4 case studies',
+    count: '5 case studies',
     intro: {
       title: 'Hi, I’m Aimee.',
       role: 'Design systems + product design',
@@ -38,7 +38,7 @@ const CONTENT: Record<Mode, HomeContent> = {
       {
         title: 'Design systems',
         text: 'Foundations, tokens and components that teams actually want to use.',
-        link: { label: 'Intapp', path: '/case-study/intapp' },
+        link: { label: 'Uniform', path: '/case-study/intapp' },
       },
       {
         title: 'Product design',
@@ -48,11 +48,12 @@ const CONTENT: Record<Mode, HomeContent> = {
       {
         title: 'Accessibility',
         text: 'Contrast, focus and keyboard support planned in from the start, not patched on later.',
+        link: { label: 'Menu', path: '/case-study/menu#9' },
       },
       {
         title: 'Documentation & governance',
         text: 'Guidelines and a contribution process that keep the system consistent as it grows.',
-        link: { label: 'UDS deep dive', path: '/case-study/intapp/deep-dive' },
+        link: { label: 'Uniform', path: '/case-study/intapp#15' },
       },
     ],
   },
@@ -62,7 +63,7 @@ const CONTENT: Record<Mode, HomeContent> = {
       'Web components', 'Stencil', 'React', 'Angular', 'TypeScript', 'SCSS',
       'Design tokens', 'Monorepo', 'CI/CD', 'AI tooling',
     ],
-    count: '3 case studies',
+    count: '4 case studies',
     intro: {
       title: 'Hi, I’m Aimee.',
       role: 'Design system engineering',
@@ -79,11 +80,12 @@ const CONTENT: Record<Mode, HomeContent> = {
       {
         title: 'Component libraries',
         text: 'Authored once in Stencil, published as web components, React and React-Next packages.',
-        link: { label: 'UDS deep dive', path: '/case-study/intapp/deep-dive' },
+        link: { label: 'Uniform', path: '/case-study/intapp#12' },
       },
       {
         title: 'Design tokens',
         text: 'Global, semantic and component layers, so switching light and dark mode is a variable swap.',
+        link: { label: 'Uniform', path: '/case-study/intapp#10' },
       },
       {
         title: 'Quality gates',
@@ -92,7 +94,7 @@ const CONTENT: Record<Mode, HomeContent> = {
       {
         title: 'Developer tooling',
         text: 'create-intapp-app, a CLI that starts new projects with the system already wired in.',
-        link: { label: 'CLI deep dive', path: '/case-study/intapp/cli' },
+        link: { label: 'create-intapp-app', path: '/case-study/cli' },
       },
     ],
   },

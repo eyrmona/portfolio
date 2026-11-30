@@ -1,19 +1,6 @@
-// Design-side case studies. Images are exported from the Figma portfolio file
+// Design-side case studies written as long-form pages (the slide-deck ones live in src/content/decks). Images are exported from the Figma portfolio file
 // (alwo2gNHQvwulRbj8z5Dy9) and stored as WebP in src/assets/work.
 
-import iaDealcloud from '../assets/work/ia-dealcloud.webp'
-import iaJupiter from '../assets/work/ia-jupiter.webp'
-import iaTime from '../assets/work/ia-time.webp'
-import iaProforma from '../assets/work/ia-proforma.webp'
-import iaTable from '../assets/work/ia-table.webp'
-import iaButtons from '../assets/work/ia-buttons.webp'
-import iaDropdown from '../assets/work/ia-dropdown.webp'
-import iaSegmented from '../assets/work/ia-segmented.webp'
-import iaStatus from '../assets/work/ia-status.webp'
-import iaToggles from '../assets/work/ia-toggles.webp'
-import iaList from '../assets/work/ia-list.webp'
-import iaMobileWelcome from '../assets/work/ia-mobile-welcome.webp'
-import iaMobileTime from '../assets/work/ia-mobile-time.webp'
 
 import suFinder from '../assets/work/su-finder.webp'
 import suGlobal from '../assets/work/su-global.webp'
@@ -65,132 +52,6 @@ export interface DesignCaseStudyData {
   cover?: Figure
   sections: DesignSection[]
   card: { meta: string; title: string; desc: string; tags: string[]; image: string }
-}
-
-/* ─────────────────────────── Intapp ─────────────────────────── */
-
-const intapp: DesignCaseStudyData = {
-  path: '/case-study/intapp',
-  eyebrow: 'Product & Design System Design · Dec 2022 – Jun 2026',
-  title: 'Intapp — One Look for Nine Products',
-  subtitle:
-    'Designing the visual language, Figma components, and product patterns that brought a suite of acquired ' +
-    'products under one consistent appearance and behavior, from dense financial dashboards to AI chat and mobile.',
-  meta: [
-    { label: 'Company', value: 'Intapp' },
-    { label: 'My Role', value: 'Design Engineering Lead' },
-    { label: 'Focus', value: 'Visual language, components, product UI' },
-    { label: 'Platforms', value: 'Web and mobile' },
-  ],
-  hasEngineeringSide: true,
-  cover: {
-    src: iaDealcloud,
-    alt: 'DealCloud deal overview dashboard in the Uniform dark theme',
-    caption: 'DealCloud deal overview in the Uniform dark theme.',
-    frame: 'plain',
-  },
-  sections: [
-    {
-      id: 'overview',
-      label: 'Overview',
-      title: 'A product suite that shared a name and little else',
-      body: [
-        'Intapp built most of its product suite through acquisition. Each product arrived with its own visual ' +
-          'language, its own patterns, and its own idea of what a button should look like. At the same time the ' +
-          'company was rolling out a rebrand that had to land across every product at once.',
-        'I was hired to sit at the intersection of design and engineering and build a design system that aligned ' +
-          'those products under one consistent visual appearance and behavior. With my team I developed the visual ' +
-          'language, the Figma components, the code infrastructure, the documentation, and the design guidance for ' +
-          'design and engineering teams across Intapp.',
-      ],
-    },
-    {
-      id: 'language',
-      label: 'Design Language',
-      title: 'Uniform: built for enterprise clarity',
-      body: [
-        'We gathered brand requirements, built mood boards, narrowed the work to four visual explorations, and ' +
-          'pressure-tested the finalists with stakeholders and real clients. The final direction was named Uniform, ' +
-          'for what it had to deliver: consistency and clarity across the entire suite.',
-        'Color carried the most weight. Enterprise products need far more than brand primaries, so every semantic ' +
-          'category (success, warning, error, information, AI, neutral, workflow) got a full palette of default, ' +
-          'hover, active, disabled, and subtle states, in both light and dark mode.',
-      ],
-      link: {
-        heading: 'See the explorations',
-        text: 'Mood boards, the four visual directions, and how Uniform was chosen.',
-        label: 'UDS deep dive',
-        path: '/case-study/intapp/deep-dive',
-      },
-    },
-    {
-      id: 'components',
-      label: 'Components',
-      title: 'A Figma library designed state by state',
-      body: [
-        'Every component was designed with its full set of states and variants, so product designers could build ' +
-          'real screens without inventing their own. These are a few of the building blocks: button groups, ' +
-          'segmented controls, select menus, list actions, toggles, and status tags.',
-      ],
-      figures: [
-        { src: iaButtons, alt: 'Button and icon-button variants', caption: 'Buttons and icon buttons across sizes.', frame: 'panel', size: 'half' },
-        { src: iaSegmented, alt: 'Segmented control variants', caption: 'Segmented controls with icon and text options.', frame: 'panel', size: 'half' },
-        { src: iaDropdown, alt: 'Select menu open with a list of options', caption: 'Select menu with a selected option.', frame: 'panel', size: 'half' },
-        { src: iaList, alt: 'List with add actions, including a destructive state', caption: 'List rows with inline actions.', frame: 'panel', size: 'half' },
-        { src: iaToggles, alt: 'Toggle switches in on, off and disabled states', caption: 'Toggles, including disabled.', frame: 'panel', size: 'third' },
-        { src: iaStatus, alt: 'Status tags for neutral, warning, error, success and info', caption: 'Status tags by semantic color.', frame: 'panel', size: 'third' },
-      ],
-    },
-    {
-      id: 'product',
-      label: 'Product UI',
-      title: 'Making dense data readable',
-      body: [
-        'Intapp users live in data: deal pipelines, time entries, billing proformas, and long saved-view lists. ' +
-          'The system patterns for tables, filters, status, and actions had to keep that density readable and ' +
-          'consistent from one product to the next.',
-      ],
-      figures: [
-        { src: iaTime, alt: 'Time product showing a day of time entries', caption: 'Time: daily entries with status and narrative.', frame: 'browser' },
-        { src: iaProforma, alt: 'Proforma billing table with editable rows', caption: 'Billing proforma review.', frame: 'browser', size: 'half' },
-        { src: iaTable, alt: 'Saved views table with grouping, selection and pagination', caption: 'Saved views table with grouping and selection.', frame: 'browser', size: 'half' },
-      ],
-    },
-    {
-      id: 'ai',
-      label: 'AI Experiences',
-      title: 'AI answers in the system’s own language',
-      body: [
-        'As Intapp introduced AI assistants, the same components had to carry conversational UI. The assistant ' +
-          'returns structured results in the same tables, type, and color as the rest of the product, so an AI ' +
-          'answer reads like part of the platform rather than a bolt-on.',
-      ],
-      figures: [
-        { src: iaJupiter, alt: 'AI assistant chat returning a table of potential acquisitions', caption: 'AI assistant returning structured results in a system table.', frame: 'browser' },
-      ],
-    },
-    {
-      id: 'mobile',
-      label: 'Mobile',
-      title: 'One app, every product',
-      body: [
-        'Intapp Mobile brings several products into one app. People choose their starting product on first launch ' +
-          'and can switch later from More. The Time experience uses the same status colors, type, and card patterns ' +
-          'as the web product, sized for the phone.',
-      ],
-      figures: [
-        { src: iaMobileWelcome, alt: 'Intapp Mobile welcome screen with product choices', caption: 'Choosing a starting product.', frame: 'phone', size: 'half' },
-        { src: iaMobileTime, alt: 'Intapp Mobile Time entries for a day', caption: 'Time entries on mobile.', frame: 'phone', size: 'half' },
-      ],
-    },
-  ],
-  card: {
-    meta: '2022–2026 · Intapp · Product & Systems Design',
-    title: 'Intapp — One Look for Nine Products',
-    desc: 'Visual language, Figma components, and product patterns that unified an acquired product suite, from dense dashboards to AI chat and mobile.',
-    tags: ['Visual Language', 'Figma Components', 'Data-Dense UI', 'Mobile'],
-    image: iaDealcloud,
-  },
 }
 
 /* ─────────────────────────── Helm CFO ─────────────────────────── */
@@ -445,7 +306,7 @@ const syracuse: DesignCaseStudyData = {
   },
 }
 
-export const designCaseStudies = [intapp, helm, apphammer, syracuse]
+export const designCaseStudies = [helm, apphammer, syracuse]
 
 export const designCaseStudyByPath: Record<string, DesignCaseStudyData> = Object.fromEntries(
   designCaseStudies.map(cs => [cs.path, cs]),

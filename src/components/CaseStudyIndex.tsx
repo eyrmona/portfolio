@@ -1,6 +1,8 @@
 import './CaseStudyIndex.css'
 import type { Mode } from '../mode'
 import { designCaseStudies } from '../content/designCaseStudies'
+import { uniformCover } from '../content/decks/uniform'
+import menuCover from '../assets/decks/menu/menu-card.webp'
 
 interface Props {
   mode: Mode
@@ -21,8 +23,15 @@ const engineeringCaseStudies: Card[] = [
     path: '/case-study/intapp',
     meta: '2022–2026 · Intapp · Design Engineering Lead',
     title: 'Uniform — Intapp Design System',
-    desc: 'Building a framework-agnostic design system from scratch to unify nine enterprise products across five different front-end stacks, scaling it into the foundation for AI-assisted development.',
-    tags: ['Design Tokens', 'Multi-Framework', 'AI Tooling', 'Team Leadership'],
+    desc: 'A framework-agnostic design system built from scratch to unify eight enterprise products on six front-end stacks, then made legible to AI.',
+    tags: ['Design Tokens', 'Web Components', 'AI Tooling', 'Adoption'],
+  },
+  {
+    path: '/case-study/cli',
+    meta: '2026 · Intapp · Lead Engineer',
+    title: 'create-intapp-app — CLI Scaffolding',
+    desc: 'A CLI that gives every designer, PM and AI agent a correctly configured, on-system starting point, with guardrails that stop agents inventing components.',
+    tags: ['CLI', 'Scaffolding', 'AI Guardrails', 'Azure DevOps'],
   },
   {
     path: '/case-study/syracuse',
@@ -40,7 +49,27 @@ const engineeringCaseStudies: Card[] = [
   },
 ]
 
-const designCards: Card[] = designCaseStudies.map(cs => ({ path: cs.path, ...cs.card }))
+// Slide-deck case studies on the design side, ahead of the long-form ones
+const designDeckCards: Card[] = [
+  {
+    path: '/case-study/intapp',
+    meta: '2022–2026 · Intapp · Design Systems Lead',
+    title: 'Uniform — One Look for Eight Products',
+    desc: 'The design language and foundations that unified Intapp’s product suite, carried into every product through tokens, components and AI tooling.',
+    tags: ['Design Language', 'Design Tokens', 'Components', 'Adoption'],
+    image: uniformCover,
+  },
+  {
+    path: '/case-study/menu',
+    meta: '2026 · Uniform Design System · Senior Design Engineer',
+    title: 'Menu — One Component for Every Product',
+    desc: 'Growing a basic overflow menu into one component with headers, nested lists, search and toggles, so teams stopped building their own.',
+    tags: ['Component Design', 'Accessibility', 'Contribution', 'Live Demos'],
+    image: menuCover,
+  },
+]
+
+const designCards: Card[] = [...designDeckCards, ...designCaseStudies.map(cs => ({ path: cs.path, ...cs.card }))]
 
 export default function CaseStudyIndex({ mode, onNavigate }: Props) {
   const caseStudies = mode === 'design' ? designCards : engineeringCaseStudies

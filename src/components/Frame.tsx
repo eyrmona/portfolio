@@ -137,7 +137,7 @@ export default function Frame({ mode, onModeChange, onNavigate, children }: Fram
           <li><a href="/" onClick={(e) => { goTo('/')(e); close() }}>Home</a></li>
           <li><a href="/#case-study" onClick={(e) => { goTo('/#case-study')(e); close() }}>Case Studies</a></li>
           {(mode === 'design' ? DESIGN_LINKS : ENGINEERING_LINKS).map(link => (
-            <li key={link.path} className={`drawer-sub${link.deep ? ' drawer-sub--deep' : ''}`}>
+            <li key={link.path} className="drawer-sub">
               <a href={link.path} onClick={(e) => { goTo(link.path)(e); close() }}>{link.label}</a>
             </li>
           ))}
@@ -152,17 +152,16 @@ export default function Frame({ mode, onModeChange, onNavigate, children }: Fram
 
 // Case study links in the menu follow the current mode
 const DESIGN_LINKS = [
-  { path: '/case-study/intapp', label: 'Intapp' },
-  { path: '/case-study/intapp/deep-dive', label: 'UDS deep dive', deep: true },
+  { path: '/case-study/intapp', label: 'Uniform' },
+  { path: '/case-study/menu', label: 'Menu' },
   { path: '/case-study/helm', label: 'Helm CFO' },
   { path: '/case-study/artifact', label: 'AppHammer' },
   { path: '/case-study/syracuse', label: 'Syracuse University' },
 ]
 
 const ENGINEERING_LINKS = [
-  { path: '/case-study/intapp', label: 'Uniform — Intapp' },
-  { path: '/case-study/intapp/deep-dive', label: 'UDS deep dive', deep: true },
-  { path: '/case-study/intapp/cli', label: 'CLI deep dive', deep: true },
+  { path: '/case-study/intapp', label: 'Uniform' },
+  { path: '/case-study/cli', label: 'create-intapp-app' },
   { path: '/case-study/syracuse', label: 'Syracuse University' },
   { path: '/case-study/artifact', label: 'Artifact Engine' },
 ]

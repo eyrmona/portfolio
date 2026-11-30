@@ -326,11 +326,6 @@ a.frame-bar-id:hover {
   color: var(--color-text-secondary);
 }
 
-.drawer-sub--deep a {
-  padding-left: 3.5rem;
-  font-size: 0.875rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .drawer,
   .drawer--open { transition: visibility 0s; }
@@ -344,6 +339,7 @@ a.frame-bar-id:hover {
 
   .frame {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     margin: 0;
     border: 0;
   }
