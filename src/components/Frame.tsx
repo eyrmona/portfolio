@@ -77,10 +77,10 @@ export default function Frame({ mode, onModeChange, onNavigate, children }: Fram
 
         <main className="frame-main">
           <div className="frame-bar">
-            <div className="frame-bar-id">
+            <a href="/" className="frame-bar-id" onClick={goTo('/')}>
               <strong>Aimee Maroney</strong>
               <span>Portfolio / {mode === 'design' ? 'Design' : 'Engineering'}</span>
-            </div>
+            </a>
             <ModeSwitcher mode={mode} onChange={onModeChange} />
           </div>
           {children}

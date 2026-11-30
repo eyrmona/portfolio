@@ -182,7 +182,7 @@
   color: var(--color-text-muted);
   padding-top: 0.35rem;
   position: sticky;
-  top: calc(var(--frame-top) + 1.5rem);
+  top: calc(var(--frame-top) + var(--bar) + 1.5rem);
   align-self: start;
 }
 
