@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { marked } from 'marked'
+import { renderMarkdown } from './markdown'
 import type { Mode } from '../mode'
 import { posts, postsFor, formatDate, type Post } from '../content/blog'
 import './Blog.css'
@@ -80,7 +80,7 @@ export function BlogIndex({ mode, onNavigate }: { mode: Mode; onNavigate: Naviga
 
 /** /blog/:slug */
 export function BlogArticle({ post, onNavigate }: { post: Post; onNavigate: Navigate }) {
-  const html = useMemo(() => marked.parse(post.body, { async: false, gfm: true }), [post.body])
+  const html = useMemo(() => renderMarkdown(post.body), [post.body])
 
   useEffect(() => {
     document.title = `${post.title} · Aimee Maroney`

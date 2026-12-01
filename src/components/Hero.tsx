@@ -5,7 +5,7 @@ interface Item { title: string; text: string; link?: { label: string; path: stri
 
 interface HomeContent {
   ticker: string[]
-  intro: { title: string; role: string; body: string[] }
+  intro: { title: string; body: string[] }
   listTitle: string
   list: Item[]
 }
@@ -18,7 +18,6 @@ const CONTENT: Record<Mode, HomeContent> = {
     ],
     intro: {
       title: 'Hi, I’m Aimee.',
-      role: 'Design systems + product design',
       body: [
         'I’m a product designer, and design systems are where I do my best work. Foundations, ' +
           'component libraries, the patterns teams reach for every day: that’s my corner of the world.',
@@ -60,9 +59,8 @@ const CONTENT: Record<Mode, HomeContent> = {
     ],
     intro: {
       title: 'Hi, I’m Aimee.',
-      role: 'Design system engineering',
       body: [
-        'On this side of my work, I’m the one turning the design system into code that ships.',
+        'I’m the engineer turning the design system into code that ships.',
         'I build token pipelines, component libraries that work in React, Angular and plain web ' +
           'components, and the tooling that helps teams stay on-system without having to think about it.',
         'I also care about the less glamorous parts: monorepo setup, CI/CD, and lately AI-powered ' +
@@ -142,7 +140,6 @@ export default function Hero({ mode, onNavigate, children }: HeroProps) {
         <div className="home-body" key={mode}>
           <div className="home-intro">
             <h1>{c.intro.title}</h1>
-            <p className="home-role">{c.intro.role}</p>
             {c.intro.body.map((p, i) => <p key={i}>{p}</p>)}
             <div className="home-actions">
               <a href="/#case-study" className="btn-primary" onClick={go('/#case-study')}>See my work</a>
